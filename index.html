@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Davomad.uz — 9-«Ж» Davomat Tizimi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <!-- LOGIN EKRANI -->
+  <section id="loginView" class="auth-wrapper">
+    <div class="glass-card auth-card">
+      <div class="badge">DAVOMAT.UZ • v1.0</div>
+      <h1>Tizimga Kirish</h1>
+      <p class="muted">9-«Ж» sinf davomatini boshqarish paneli</p>
+
+      <form id="loginForm" class="form-stack">
+        <label>
+          <span>Foydalanuvchi nomi (Login)</span>
+          <input type="text" id="loginUser" placeholder="masalan: admin" required />
+        </label>
+        <label>
+          <span>Parol</span>
+          <input type="password" id="loginPass" placeholder="••••••••" required />
+        </label>
+        <button type="submit" class="btn btn-primary">Kirish</button>
+      </form>
+
+      <div class="hint-box">
+        <strong>Demo kirish:</strong> login <code>admin</code> • parol <code>davomad2026</code>
+      </div>
+    </div>
+  </section>
+
+  <!-- ASOSIY PANEL -->
+  <div id="appView" class="app-shell hidden">
+    <header class="topbar glass-card">
+      <div class="brand-group">
+        <div class="logo-box">D.UZ</div>
+        <div>
+          <div class="brand-title">Davomad.uz</div>
+          <div class="brand-sub">Sinf: <strong>9-«Ж»</strong> • O‘quv yili 2026–2027</div>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <input type="date" id="datePicker" class="input-control" />
+        <button id="exportCsvBtn" class="btn btn-ghost" type="button">CSV Yuklash</button>
+        <button id="resetDayBtn" class="btn btn-danger" type="button">Kunni Tozalash</button>
+        <button id="logoutBtn" class="btn btn-ghost" type="button">Chiqish</button>
+      </div>
+    </header>
+
+    <!-- STATISTIKA -->
+    <section class="stats-grid">
+      <div class="glass-card stat-card">
+        <span class="stat-label">Jami O‘quvchi</span>
+        <strong id="statTotal" class="stat-value">0</strong>
+      </div>
+      <div class="glass-card stat-card ok">
+        <span class="stat-label">Keldi (K)</span>
+        <strong id="statPresent" class="stat-value">0</strong>
+      </div>
+      <div class="glass-card stat-card warn">
+        <span class="stat-label">Kechikdi (KC)</span>
+        <strong id="statLate" class="stat-value">0</strong>
+      </div>
+      <div class="glass-card stat-card bad">
+        <span class="stat-label">Kelmadi (S / SB)</span>
+        <strong id="statAbsent" class="stat-value">0</strong>
+      </div>
+    </section>
+
+    <!-- QIDIRUV VA YANGI O'QUVCHI -->
+    <section class="glass-card toolbar">
+      <input
+        type="text"
+        id="searchInput"
+        class="input-control search-input"
+        placeholder="Ism yoki familiya bo‘yicha qidirish..."
+      />
+
+      <form id="addStudentForm" class="inline-form">
+        <input
+          type="text"
+          id="newStudentName"
+          class="input-control"
+          placeholder="Yangi o‘quvchi F.I.Sh."
+          required
+        />
+        <button type="submit" class="btn btn-primary">+ Qo‘shish</button>
+      </form>
+    </section>
+
+    <!-- DAVOMAT JADVALI -->
+    <section class="glass-card table-wrap">
+      <table class="attendance-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>O‘quvchi F.I.Sh.</th>
+            <th>Holat</th>
+            <th>Izoh (sabab)</th>
+            <th>Belgilash</th>
+          </tr>
+        </thead>
+        <tbody id="studentTableBody"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
